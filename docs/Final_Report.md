@@ -151,8 +151,49 @@ Overall, our findings suggest that scientific collaboration has changed over tim
 
 ## 5. Discussion
 
+Our results show that changes in collaboration on arXiv are complex, and the results vary depending on how collaboration is defined. For this project we focused on the following measures of collaboration: average team size, cross-field papers, paper topics, and the background of the authors.
+
+First we analyzed team size. In general, average team size increased across the major categories. However, team size in some fields, such as astrophysics, changed much more than in other fields such as math and high-energy theory. As illustrated by the difference between average and median team size, the average is heavily influenced by a few extremely large teams. Therefore, although average team size has increased, the amount of increase was not the same across all categories or papers.
+
+After finding similar papers using SBERT embeddings, we again looked at team size. Some topics showed an increase in team size, while others did not. This suggests that changes in team size may partly depend on the type of research being published. However, care should be taken with this interpretation because team-size averages may have been strongly influenced by only a few very large teams in some fields.
+
+The second part, the category-based cross-field analysis, did not show a clear overall upward trend. Instead, the level of cross-field activity fluctuated over time. For example, the yearly analysis showed a decrease in the most recent years, but in the broader comparison between 1992–2010 and 2011–2025, cross-field activity increased. These different results can be explained by the use of different time windows and samples.
+
+We performed an embedding analysis on the texts using SBERT and HDBSCAN and found that papers clustered mainly into two semantic areas: one mostly related to physics and another mostly related to mathematics and computer science. Papers that fell between these areas and could not be confidently assigned to either cluster were labeled as unassigned or noise by HDBSCAN. Interestingly, cross-field activity among unassigned papers increased from 19.4% to 32.3% from 1992–2010 to 2011–2025. It could be that papers covering several research areas are more difficult to place into one clear semantic cluster. Our current analysis, however, does not allow us to confirm this explanation.
+
+Third, mixed results were also found in the author-history analysis. The share of comparable papers containing at least one pair of authors with previous research in different areas increased from 12.62% in 2011 to 16.08% in 2025. In comparison, the proportion of comparable author pairs classified as cross-field decreased from 3.29% to 0.88% during the same period. While a paper is classified as cross-field if it contains at least one pair of authors with different previous field histories, the pair-level measure considers all possible comparable author pairs on the paper. Larger teams create many more possible author pairs, so a paper can contain at least one cross-field pair even while cross-field pairs make up a relatively small percentage of all pairs.
+
+In general, collaboration is becoming more complex. Team size, paper categories, semantic content, and author history each provide only part of the picture. Therefore, looking at all four measures together gives us a more complete understanding of how collaboration has changed.
+
+### Positionality Statement
+
+Working as students on a large scientific dataset like arXiv has introduced some possible bias into our results through the choices we made during the analysis. Because we are not experts in many of the scientific areas represented on arXiv, we had to rely on existing categories, paper metadata, and text-based models to define different research areas. We attempted to make our approach reproducible, for example by fixing the random seeds we used. However, other decisions, such as how to define the fields, what sample of papers to use, and what parameters to set for the clustering, may also have affected the results.
+
+### Limitations
+
+There are also several limitations to this work. We sampled the data by year and category, so our conclusions are limited to the arXiv data that was selected. Different scientific fields use arXiv in different ways and to different extents, and this can also change over time. Consequently, some fields may be better represented than others on arXiv.
+
+Author identification is also imperfect. Authors are identified using normalized text, so individuals with the same normalized name may be incorrectly treated as the same person, while different name forms of the same person may be classified as different individuals. Also, in the earlier years of our analysis, we were limited by the lack of historical records of authors' previous publications.
+
+Our measures of multidisciplinary publications are also imperfect. A publication may be categorized into more than one area on arXiv, but this does not necessarily mean the authors themselves come from different disciplines. Similarly, the category of an author's previous publications describes only part of that author's research interests.
+
+Our embedding analysis was also restricted. We analyzed 3,000 papers, and HDBSCAN left many papers unassigned even after tuning the parameters. Additionally, our samples in several fields were relatively small for the topic-matching analysis. Consequently, results from the embedding analysis should be treated as exploratory.
+
+Finally, we describe patterns and relationships in the data, but we do not prove what caused those changes. Many factors may have had an effect, including the growth of research disciplines, the development of large scientific collaborations, changes in publication practices, and increased use of arXiv.
+
+If we had more time, we would further improve author-name identification, use larger samples, repeat sampling with different random seeds, test different field-grouping strategies, add confidence intervals, create embeddings of authors' previous work, and assess trends in author histories while controlling for team size and field composition.
 
 ## 6. Conclusions
+
+The trends in scientific collaboration on arXiv over time vary greatly depending on the metric used to measure collaboration.
+
+Research team size increased across the major fields, although the amount of growth varied considerably. Cross-field category activity also fluctuated over time instead of showing one continuous increase. The SBERT and HDBSCAN analysis showed that several physics-related fields grouped together semantically, while computer science and mathematics formed another strong group.
+
+Analyzing the author history of the papers in our dataset also showed that more papers in 2025, compared with 2011, had at least one author pair with different previous research fields. However, at the individual pair level, the percentage of cross-field collaboration decreased. This shows that conclusions about collaboration can vary depending on how collaboration is defined and measured.
+
+The main takeaway from this project is that scientific collaboration is multidimensional. Just because team size increases does not necessarily mean the research has become more interdisciplinary, and even if a paper covers several scientific areas, the individual authors may still have similar research backgrounds. Our study shows that examining several different measures together gives a better understanding of how scientific collaboration is changing.
+
+In the future, further research could use larger and more balanced samples of publications, improve author identity matching, try different clustering methods, test different field definitions, and analyze authors' previous publications in more detail. These approaches could provide a clearer picture of the extent to which scientists are truly collaborating across research disciplines.
 
 
 
